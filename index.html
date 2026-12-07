@@ -48,6 +48,7 @@ tbody tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:var(--bg)}
 td.co{font-weight:600;min-width:150px}
 td.mt{color:var(--muted);font-size:13.5px}
+td.idx{color:var(--faint);font-size:12.5px;font-variant-numeric:tabular-nums;text-align:right;width:36px;padding-right:4px}
 td.role{min-width:260px}
 td.role a{font-weight:600;text-decoration:none;color:var(--fg)}
 td.role a:hover{color:var(--accent);text-decoration:underline}
@@ -79,6 +80,8 @@ details.method ul{margin:10px 0 2px;padding-left:18px}
  td[data-l]::before{content:attr(data-l) ": ";color:var(--faint);font-size:12px}
  td.num[data-l]::before{content:attr(data-l) " "}
  .toolbar input{min-width:0}
+ td.idx{width:auto;text-align:left;padding:0 0 2px}
+ td.idx::before{content:'#'}
 }
 @media print{
  body{background:#fff}
@@ -157,7 +160,7 @@ details.method ul{margin:10px 0 2px;padding-left:18px}
   var tb = document.getElementById('tiles');
   tiles.forEach(function (t) { var d = el('div', 'tile'); d.appendChild(el('div', 'k', t[0])); d.appendChild(el('div', 'v', String(t[1]))); d.appendChild(el('div', 's', t[2])); tb.appendChild(d); });
 
-  var heads = FULL ? ['Fit now', 'After tailoring', 'Role', 'Company', 'Location', 'Sector', 'Salary', 'Posted'] : ['Company', 'Role', 'Location', 'Sector', 'Posted'];
+  var heads = FULL ? ['#', 'Fit now', 'After tailoring', 'Role', 'Company', 'Location', 'Sector', 'Salary', 'Posted'] : ['#', 'Company', 'Role', 'Location', 'Sector', 'Posted'];
   var hr = document.getElementById('head');
   heads.forEach(function (h) { hr.appendChild(el('th', '', h)); });
 
@@ -191,8 +194,9 @@ details.method ul{margin:10px 0 2px;padding-left:18px}
     var body = document.getElementById('rows');
     body.textContent = '';
     if (!list.length) { var tr0 = el('tr'); var e0 = el('td', 'empty', 'No roles match these filters.'); e0.colSpan = heads.length; tr0.appendChild(e0); body.appendChild(tr0); return; }
-    list.forEach(function (r) {
+    list.forEach(function (r, i) {
       var tr = el('tr');
+      tr.appendChild(el('td', 'idx', String(i + 1)));
       var role = el('td', 'role');
       var href = safeLink(r.link);
       if (href) { var a = el('a', '', r.role); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; role.appendChild(a); role.appendChild(el('span', 'ext', '↗')); }
