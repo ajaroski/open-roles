@@ -93,7 +93,7 @@ details.method ul{margin:10px 0 2px;padding-left:18px}
  <p class="eyebrow">Alex Jaroski · Senior Project &amp; Delivery Manager</p>
  <h1>Job Search Dashboard</h1>
  <p class="lede">Open senior project, programme and delivery roles in data centres, telco and fibre, and critical power and energy, with Alex's own fit score for each, the likely score after tailoring his CV, and a view on salary.</p>
- <div class="meta"><span><b>Updated</b> 7 December 2026</span><span><b>Coverage</b> NSW, VIC and QLD · metro and regional</span><span><b>Sources</b> Employment Hero, Glassdoor, Indeed, LinkedIn, Michael Page, Randstad, SEEK</span></div>
+ <div class="meta"><span><b>Updated</b> 8 December 2026</span><span><b>Coverage</b> NSW, VIC and QLD · metro and regional</span><span><b>Sources</b> Employment Hero, Glassdoor, Indeed, LinkedIn, Michael Page, Randstad, SEEK</span></div>
 </div></header>
 
 <main><div class="wrap">
@@ -213,6 +213,7 @@ details.method ul{margin:10px 0 2px;padding-left:18px}
         if (r.salary_fit) { sal.appendChild(document.createElement('br')); sal.appendChild(el('span', 'chip ' + (/^Fits|^Likely/.test(r.salary_fit) ? 'good' : 'warn'), r.salary_fit)); }
         tr.appendChild(sal);
       } else {
+        if (r.summary) role.appendChild(el('span', 'note', r.summary));
         tr.appendChild(el('td', 'co', r.company));
         tr.appendChild(role);
         tr.appendChild(location(r));
