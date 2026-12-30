@@ -63,6 +63,7 @@ td.role .ext{font-size:11px;color:var(--faint);margin-left:4px}
 .chip.warn{background:var(--warn-soft);color:var(--warn)}
 .chip.acc{background:var(--accent-soft);color:var(--accent)}
 .chip.via{background:var(--accent-soft);color:var(--accent);font-weight:600;margin-left:6px}
+.chip.via.cit{background:var(--warn-soft);color:var(--warn)}
 .hk{display:block;margin-top:5px;font-size:12.5px;color:var(--accent);line-height:1.4}
 .score{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:26px;border-radius:7px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;background:var(--chip);color:var(--fg)}
 .score.hi{background:var(--good-soft);color:var(--good)}
@@ -133,7 +134,7 @@ details.method ul{margin:10px 0 2px;padding-left:18px}
    <label>Area<select id="fArea"><option value="">Metro and regional</option><option value="Metro">Metro</option><option value="Regional">Regional</option></select></label>
    <label>Sector<select id="fSector"><option value="">All sectors</option><option>Data centres</option><option>Telco &amp; fibre</option><option>Critical power &amp; energy</option><option>Programme &amp; governance</option></select></label>
    <label data-full>Score after tailoring<select id="fMin"><option value="0">All scores</option><option value="75">75 and above</option><option value="80">80 and above</option><option value="85">85 and above</option><option value="90">90 and above</option><option value="none">No score yet</option></select></label>
-   <label>Status<select id="fStatus"><option value="">All roles</option><option value="New">New only</option><option value="Via Halcyon Knights">Via Halcyon Knights</option></select></label>
+   <label>Status<select id="fStatus"><option value="">All roles</option><option value="New">New only</option><option value="Via Halcyon Knights">Via Halcyon Knights</option><option value="Citizens only" data-full>Citizens only</option></select></label>
    <label>Sort<select id="fSort"></select></label>
    <button class="reset" id="reset" type="button">Reset</button>
   </div>
@@ -152,6 +153,7 @@ details.method ul{margin:10px 0 2px;padding-left:18px}
    <li><b>Orange score</b>: the finished CV scores below the main CV, so it needs work before it is sent.</li>
    <li><b>Ad not read</b>: there is no score until the full ad has been read. "Scored from notes" means the ad was read but its text wasn't kept, so the score is less certain and stops at 88.</li>
    <li>Scores can be about 5 points out either way. They changed on 30 December 2026, so don't compare them with earlier ones.</li>
+   <li><b>Citizens only</b>: the ad says candidates must be Australian citizens.</li>
    <li>Pay and job level are not part of the score. See the Salary column.</li>
    <li><b>Salary</b>: most ads don't show pay. "Likely" means the employer and level usually pay at or above the target; "Check" means it could fall below.</li>
   </ul>
@@ -273,7 +275,7 @@ details.method ul{margin:10px 0 2px;padding-left:18px}
       var href = safeLink(r.link);
       if (href) { var a = el('a', '', r.role); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; role.appendChild(a); role.appendChild(el('span', 'ext', '↗')); }
       else role.appendChild(el('span', '', r.role));
-      if (r.status && r.status !== 'New') role.appendChild(el('span', 'chip via', r.status));
+      if (r.status && r.status !== 'New') role.appendChild(el('span', 'chip via' + (r.status === 'Citizens only' ? ' cit' : ''), r.status));
       if (FULL) {
         var sn = el('td', 'num'); sn.setAttribute('data-l', 'Before');
         sn.appendChild(has(r.score_now) ? el('span', 'score' + (Number(r.score_now) >= 85 ? ' hi' : Number(r.score_now) >= 80 ? ' mid' : ''), String(r.score_now)) : el('span', 'noscore', r.score_basis === 'Ad not read' ? 'Ad not read' : '—'));
